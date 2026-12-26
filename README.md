@@ -1,3 +1,16 @@
+> **Credits & Upstream:** Based on [`perryvegehan/Packet_analyzer`](https://github.com/perryvegehan/Packet_analyzer). Updated for standalone macOS (Apple Silicon) builds and CMake target wiring.
+>
+> **Verified macOS Build (`clang++`):** Because `cmake` was not installed in the test environment, the multi-threaded engine was verified directly with:
+> ```bash
+> clang++ -std=c++17 -pthread -O2 -Iinclude \
+>   src/dpi_mt.cpp \
+>   src/pcap_reader.cpp \
+>   src/packet_parser.cpp \
+>   src/sni_extractor.cpp \
+>   src/types.cpp \
+>   -o dpi_engine
+> ```
+
 # DPI Engine - Deep Packet Inspection System
 
 
