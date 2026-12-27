@@ -57,6 +57,18 @@ std::string appTypeToString(AppType type) {
 }
 
 // Map SNI/domain to application type
+namespace {
+bool hasDomain(const std::string& host, const std::string& domain) {
+    if (host == domain) return true;
+    if (host.size() > domain.size() &&
+        host.compare(host.size() - domain.size(), domain.size(), domain) == 0 &&
+        host[host.size() - domain.size() - 1] == '.') {
+        return true;
+    }
+    return false;
+}
+} // namespace
+
 AppType sniToAppType(const std::string& sni) {
     if (sni.empty()) return AppType::UNKNOWN;
     
@@ -107,8 +119,8 @@ AppType sniToAppType(const std::string& sni) {
     // Twitter/X
     if (lower_sni.find("twitter") != std::string::npos ||
         lower_sni.find("twimg") != std::string::npos ||
-        lower_sni.find("x.com") != std::string::npos ||
-        lower_sni.find("t.co") != std::string::npos) {
+        hasDomain(lower_sni, "x.com") ||
+        hasDomain(lower_sni, "t.co")) {
         return AppType::TWITTER;
     }
     

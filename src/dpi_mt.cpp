@@ -338,10 +338,10 @@ private:
             auto pkt_opt = input_queue_.pop(100);
             if (!pkt_opt) continue;
             
-            // Hash to select FP
+            if (fps_.empty()) continue;
+            // Hash to select FP within this LB's local slice
             FiveTupleHash hasher;
-            size_t fp_idx = hasher(pkt_opt->tuple) % num_fps_;
-            
+            size_t fp_idx = hasher(pkt_opt->tuple) % fps_.size();
             fps_[fp_idx]->queue().push(std::move(*pkt_opt));
             dispatched_++;
         }
